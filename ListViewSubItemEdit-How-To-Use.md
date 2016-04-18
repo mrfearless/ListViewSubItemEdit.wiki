@@ -1,6 +1,6 @@
 This guide on how to use ListViewSubItemEdit is for Masm32
 
-Add a data variable to your `.data` section of the `LVSUBITEMEDIT` structure type. This is used to prepare all the necessary properties required for the sub item editing control.
+Add a data variable to your `.data` section of the `LVSUBITEMEDIT` structure type. This is used to prepare all the necessary properties required for the sub item editing control. The `LVSUBITEMEDIT` structure is included in the `ListViewSubItemEdit.inc` file.
 ```
 .data
 lvsie                   LVSUBITEMEDIT <>
