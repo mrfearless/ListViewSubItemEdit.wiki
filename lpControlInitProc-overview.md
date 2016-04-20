@@ -1,6 +1,8 @@
 The `lpControlInitProc` is a field defined in the `LVSUBITEMEDIT` structure. It is a pointer to a user defined function that is called when the sub item edit control is created. This optional function allows the user to carry out any initialization required before the control is shown. If you dont require to use this feature, then the `lpControlInitProc` member of `LVSUBITEMEDIT` can be set to `NULL`.
 
-`lpControlInitProc` has 5 parameters: `hListview:DWORD, hControl:DWORD, dwItem:DWORD, dwSubItem:DWORD, lParam:DWORD` that are passed to it for your convenience. Some of the parameters may not be required. You should define your lpControlInitProc in your project as (in our example it is called TestInitProc):
+`lpControlInitProc` has 5 parameters: `hListview:DWORD, hControl:DWORD, dwItem:DWORD, dwSubItem:DWORD, lParam:DWORD` that are passed to it for your convenience. Some of the parameters may not be required. 
+
+You should define your lpControlInitProc in your project as (in our example it is called TestInitProc):
 
 `TestInitProc PROTO :DWORD, :DWORD, :DWORD, :DWORD, :DWORD`
 
