@@ -2,7 +2,7 @@ The `lpControlInitProc` is a field defined in the `LVSUBITEMEDIT` structure. It 
 
 `lpControlInitProc` has 5 parameters: `hListview:DWORD, hControl:DWORD, dwItem:DWORD, dwSubItem:DWORD, lParam:DWORD` that are passed to it for your convenience. Some of the parameters may not be required. 
 
-You should define your lpControlInitProc in your project as (in our example it is called TestInitProc):
+You should define your `lpControlInitProc` in your project as (in our example it is called TestInitProc):
 
 `TestInitProc PROTO :DWORD, :DWORD, :DWORD, :DWORD, :DWORD`
 
@@ -14,7 +14,7 @@ TestEditInitProc PROC hListview:DWORD, hControl:DWORD, dwItem:DWORD, dwSubItem:D
     ret
 TestEditInitProc ENDP
 ```
-Returning `TRUE` from your lpControlInitProc will continue execution of the sub item edit control. Returning `FALSE` will stop the execution of the control and it will not be created or shown to the user.
+Returning `TRUE` from your `lpControlInitProc` will continue execution of the sub item edit control. Returning `FALSE` will stop the execution of the control and it will not be created or shown to the user.
 
 Somewhere in your code, you can set the `lpControlInitProc` member of `LVSUBITEMEDIT` like so:
 
