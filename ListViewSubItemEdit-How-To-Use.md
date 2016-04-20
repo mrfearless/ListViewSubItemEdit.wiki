@@ -55,14 +55,6 @@ Pass in the relevant information to the lvsie variable and call `ListViewSubItem
             Invoke ListViewGetItemClicked, hListview, lParam, Addr iItem, Addr iSubItem
             .IF eax == TRUE ; an item/subitem was clicked and we have the info now in iItem and iSubItem
                 lea ebx, lvsie
-                mov eax, iItem
-                mov [ebx].LVSUBITEMEDIT.iItem, eax
-                mov eax, iSubItem
-                mov [ebx].LVSUBITEMEDIT.iSubItem, eax
-                mov eax, hListview
-                mov [ebx].LVSUBITEMEDIT.hListview, eax
-                mov eax, hWin
-                mov [ebx].LVSUBITEMEDIT.hParent, eax
                 mov eax, LVSIC_EDIT ; type of control used, currently edit is only supported
                 mov [ebx].LVSUBITEMEDIT.dwControlType, eax
                 lea eax, TestEditInitProc
@@ -71,9 +63,9 @@ Pass in the relevant information to the lvsie variable and call `ListViewSubItem
                 mov [ebx].LVSUBITEMEDIT.lpControlProc, eax
                 lea eax, TestEditValidProc
                 mov [ebx].LVSUBITEMEDIT.lpControlValidProc, eax
-                mov eax, TRUE
-                mov [ebx].LVSUBITEMEDIT.dwAllowWraparound, eax
-                Invoke ListViewSubItemEdit, Addr lvsie ; creates our sub item edit control
+                mov eax, LVSIO_NAV_ALL or LVSIO_WRAP_ALL or LVSIO_NOTIFY_NMCLICK
+                mov [ebx].LVSUBITEMEDIT.dwOptions, eax
+                Invoke ListViewSubItemEdit, hListview, iItem, iSubItem, Addr lvsie ; creates our sub item edit control
             .ENDIF
         .ENDIF
     .ENDIF
